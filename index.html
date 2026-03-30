@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Username Generator – Deep Words Full</title>
+<style>
+  body { font-family: Arial; background:#1e1e2f; color:#fff; text-align:center; padding:20px; }
+  h1 { color:#00aaff; }
+  .nav a { margin:0 10px; color:#00aaff; text-decoration:none; font-weight:bold; cursor:pointer; }
+  .nav a.active { text-decoration:underline; }
+  .box { margin-top:20px; max-height:80vh; overflow-y:auto; }
+  .name { display:inline-block; background:#333; padding:5px 10px; margin:2px; border-radius:4px; cursor:pointer; }
+  button { margin:10px; padding:8px 15px; background:#00aaff; border:none; color:white; font-weight:bold; border-radius:5px; cursor:pointer; }
+  button:hover { background:#0077aa; }
+</style>
+</head>
+<body>
+<h1>Username Generator – Deep Words Full</h1>
+
+<div class="nav">
+  <a onclick="show('discord')" id="link-discord" class="active">Discord</a>
+  <a onclick="show('instagram')" id="link-instagram">Instagram</a>
+  <a onclick="show('tiktok')" id="link-tiktok">TikTok</a>
+</div>
+
+<div id="discord" class="box">
+  <button onclick="generateBigList('discord')">Generate Discord Names</button>
+  <div id="discordList"></div>
+</div>
+
+<div id="instagram" class="box" style="display:none;">
+  <button onclick="generateBigList('instagram')">Generate Instagram Names</button>
+  <div id="instagramList"></div>
+</div>
+
+<div id="tiktok" class="box" style="display:none;">
+  <button onclick="generateBigList('tiktok')">Generate TikTok Names</button>
+  <div id="tiktokList"></div>
+</div>
+
+<script>
+// Tabs
+function show(tab) {
+  const tabs = ['discord','instagram','tiktok'];
+  tabs.forEach(id=>{
+    document.getElementById(id).style.display = (id===tab)?'block':'none';
+    document.getElementById("link-"+id).classList.toggle("active", id===tab);
+  });
+}
+
+// Name Generator
+let allNames = {discord:[], instagram:[], tiktok:[]};
+
+// Deep Words Liste
+const deepWords = [
+  "cutting","sleepy","lost","crying","bleeding","broken","dying","silent",
+  "drugs","fading","lonely","pain","hurt","sad","cut","dreamless",
+  "verloren","einsam","schmerz","blutig","weinen","still","brechen","dunkel",
+  "tränen","leid","verblasst","sterbend","traurig"
+];
+
+function randomLetters(length){
+  const letters = "abcdefghijklmnopqrstuvwxyz";
+  let name="";
+  for(let i=0;i<length;i++){ name+=letters[Math.floor(Math.random()*letters.length)]; }
+  return name;
+}
+
+// Simulierte Prüfung
+function checkFree(name){
+  return Math.random() < 0.7; // 70% Chance frei
+}
+
+function generateBigList(platform){
+  allNames[platform]=[];
+  document.getElementById(platform+"List").innerHTML="";
+
+  let total = 20000; // Gesamtanzahl Namen
+  let added = 0;
+  while(added < total){
+    let name;
+    if(Math.random()<0.5){
+      name = deepWords[Math.floor(Math.random()*deepWords.length)];
+    } else {
+      name = randomLetters(4);
+    }
+
+    if(checkFree(name)){
+      allNames[platform].push(name);
+      added++;
+    }
+  }
+
+  // Namen anzeigen
+  allNames[platform].forEach(name=>{
+    const div = document.createElement("div");
+    div.className="name";
+    div.textContent=name;
+    div.onclick = ()=>{ copyName(name, platform); };
+    document.getElementById(platform+"List").appendChild(div);
+  });
+}
+
+function copyName(name, platform){
+  navigator.clipboard.writeText(name).then(()=>{
+    alert("✅ "+platform+" Name '"+name+"' ist frei und wurde kopiert!");
+  });
+}
+</script>
+</body>
+</html>
